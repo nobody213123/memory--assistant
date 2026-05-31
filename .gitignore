@@ -1,0 +1,18 @@
+# 环境变量（包含 API Key 等敏感信息）
+.env
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.so
+
+# 向量数据库持久化目录（运行后自动生成）
+chroma_memory/
+
+# IDE 配置
+.idea/
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db
