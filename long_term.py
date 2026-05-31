@@ -68,6 +68,15 @@ class LongTermMemory:
         except Exception as e:
             print(f"[长期记忆] 批量添加记忆失败：{e}")
 
+    def clear_all(self):
+        """清空所有长期记忆（保留向量库连接，不清除集合本身）"""
+        try:
+            all_ids = self.vector_store.get()["ids"]
+            if all_ids:
+                self.vector_store._collection.delete(all_ids)
+        except Exception as e:
+            print(f"[长期记忆] 清除失败：{e}")
+
     def search_memory(self, query: str, k: int = None) -> List[str]:
         """
         根据查询文本进行语义检索，找到最相关的历史记忆

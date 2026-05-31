@@ -339,6 +339,27 @@ class TestMainEntry(unittest.TestCase):
 
 
 # ============================================================
+# 第六部分：Gradio Web 界面测试
+# ============================================================
+
+class TestAppModule(unittest.TestCase):
+    """测试 app.py 模块构建"""
+
+    def test_build_app(self):
+        """测试 Gradio 应用能否成功构建"""
+        from app import build_app
+        demo = build_app()
+        self.assertIsNotNone(demo)
+
+    def test_get_agent_singleton(self):
+        """测试 Agent 全局单例"""
+        from app import get_agent
+        agent1 = get_agent()
+        agent2 = get_agent()
+        self.assertIs(agent1, agent2)
+
+
+# ============================================================
 # 运行测试
 # ============================================================
 

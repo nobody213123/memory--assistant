@@ -13,6 +13,10 @@ chroma_memory/
 .idea/
 .vscode/
 
+# Gradio 临时文件
+gradio_cached_examples/
+gradio/gradio*
+
 # 系统文件
 .DS_Store
 Thumbs.db
